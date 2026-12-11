@@ -57,24 +57,10 @@ class Lucky::MaximumRequestSizeHandler
   end
 
   private def matched_action_limit(context : HTTP::Server::Context) : Int64?
-    find_matching_action(context).try do |match|
+    Lucky.router.resolve(context).match.try do |match|
       action_class = match.payload
       if action_class.responds_to?(:request_body_limit)
         action_class.request_body_limit
-      end
-    end
-  end
-
-  private def find_matching_action(context : HTTP::Server::Context)
-    method = context.request.method
-    path = context.request.path
-
-    # Match the full path first; only fall back to the format-stripped path so
-    # actions declared with an explicit extension keep their request_body_limit.
-    Lucky.router.find_action(method, path) || begin
-      if Lucky::MimeType.extract_format_from_path(path)
-        stripped = path.sub(/^([^?]*)\.[a-zA-Z0-9]+(\?.*)?$/, "\\1\\2")
-        Lucky.router.find_action(method, stripped)
       end
     end
   end

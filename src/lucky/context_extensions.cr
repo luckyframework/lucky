@@ -13,6 +13,8 @@ class HTTP::Server::Context
   # This takes precedence over Accept header-based format detection
   property _url_format : Lucky::Format | Lucky::FormatRegistry::CustomFormat? = nil
 
+  property _route_resolution : Lucky::Router::Resolution? = nil
+
   # :nodoc:
   #
   # This value should be unique between each request.
