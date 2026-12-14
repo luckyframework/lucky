@@ -7,6 +7,21 @@ on:
     branches: '*'
 
 jobs:
+  check_format:
+    strategy:
+      fail-fast: false
+    runs-on: ubuntu-latest
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: latest
+      - name: Format
+        run: crystal tool format --check
+      - name: Run Ameba Linter
+        uses: crystal-ameba/github-action@v1
   specs:
     strategy:
       fail-fast: false
@@ -18,7 +33,7 @@ jobs:
         shard_file:
           - shard.override.yml
         crystal_version:
-          - 1.16.3
+          - 1.18.2
           - latest
         experimental:
           - false
