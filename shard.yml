@@ -1,7 +1,7 @@
 name: lucky
 version: 1.5.0
 
-crystal: '>= 1.16.3'
+crystal: '>= 1.18.2'
 
 authors:
   - Paul Smith <paulcsmith0218@gmail.com>
@@ -29,7 +29,7 @@ dependencies:
     version: ~> 0.5.0
   lucky_router:
     github: luckyframework/lucky_router
-    version: ~> 0.6.0
+    version: ~> 0.6.3
   shell-table:
     github: luckyframework/shell-table.cr
     version: ~> 0.9.3
@@ -50,7 +50,7 @@ dependencies:
     version: ~> 0.2.0
   lucky_cache:
     github: luckyframework/lucky_cache
-    version: ~> 0.3.0
+    version: ~> 0.3.1
 
 development_dependencies:
   lucky_env:
