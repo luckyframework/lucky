@@ -1,6 +1,7 @@
 class Lucky::Session
   alias Key = String | Symbol
   private property store = {} of String => String
+  getter? updated : Bool = false
 
   delegate to_json, clear, to: store
 
@@ -19,11 +20,14 @@ class Lucky::Session
   end
 
   def delete(key : Key) : String?
+    @updated = true
     store.delete key.to_s
   end
 
   def set(key : Key, value : String) : String
     store[key.to_s] = value
+    @updated = true
+    value
   end
 
   def get(key : Key) : String

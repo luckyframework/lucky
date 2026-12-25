@@ -35,32 +35,72 @@ class CookiesDisabled::Index < TestAction
   end
 end
 
+class CookiesNotTouched::Index < TestAction
+  get "/cookies_not_touched" do
+    plain_text ""
+  end
+end
+
+class SessionTouchedNotModified::Index < TestAction
+  get "/session_touched_not_modified" do
+    session.get?(:my_session)
+
+    plain_text ""
+  end
+end
+
 describe Lucky::Action do
   context "with cookies enabled" do
     describe "reading set cookies and sessions" do
       it "can set and read cookies" do
         response = Cookies::Index.new(build_context, params).call
+        response.print
 
         response.enable_cookies.should be_true
         response.context.cookies.get("my_cookie").should eq("cookie")
         response.context.session.get("my_session").should eq("session")
         response.body.should eq "cookie - session"
+        response.context.response.headers.has_key?("Set-Cookie").should be_true
       end
     end
 
     describe "reading a cookie value that isn't there" do
-      it "will initialize the cookies object and not crash" do
+      it "will initialize the cookies object and not crash without responding with any cookies" do
         response = PreCookies::Index.new(build_context, params).call
+        response.print
 
         response.body.should eq ""
+        response.context.response.headers.has_key?("Set-Cookie").should be_false
       end
     end
 
     describe "setting and reading the flash" do
       it "will initialize the cookies object and not crash" do
         response = FlashCookies::Index.new(build_context, params).call
+        response.print
 
         response.body.should eq "You did it!"
+        response.context.response.headers.has_key?("Set-Cookie").should be_true
+      end
+    end
+
+    describe "reading but not modifying the cookies" do
+      it "will initialize the cookies object and not crash without responding with any cookies" do
+        response = CookiesNotTouched::Index.new(build_context, params).call
+        response.print
+
+        response.body.should eq ""
+        response.context.response.headers.has_key?("Set-Cookie").should be_false
+      end
+    end
+
+    describe "reading but not modifying the session" do
+      it "will initialize the session object and not crash without responding with any cookies" do
+        response = SessionTouchedNotModified::Index.new(build_context, params).call
+        response.print
+
+        response.body.should eq ""
+        response.context.response.headers.has_key?("Set-Cookie").should be_false
       end
     end
   end
