@@ -2,6 +2,7 @@ class Lucky::FlashStore
   SESSION_KEY = "_flash"
   alias Key = String | Symbol
 
+  @received_from_session : Bool = false
   private getter flashes = {} of String => String
   private getter discard = [] of String
 
@@ -14,6 +15,7 @@ class Lucky::FlashStore
   def from_session(session : Lucky::Session) : Lucky::FlashStore
     session.get?(SESSION_KEY).try do |json|
       JSON.parse(json).as_h.each do |key, value|
+        @received_from_session = true
         set(key, value.as_s)
       end
     end
@@ -50,6 +52,7 @@ class Lucky::FlashStore
   end
 
   def set(key : Key, value : String) : String
+    @updated = true
     discard << key.to_s
     flashes[key.to_s] = value
   end
@@ -60,5 +63,12 @@ class Lucky::FlashStore
 
   def get?(key : Key) : String?
     flashes[key.to_s]?
+  end
+
+  # We only want to update the sessions if we received flashes from the session of if we have flashes that are meant to be stored in the session.
+  # If we don't do this, we will end up setting an empty flash in the session on every request, which is not what we want.
+  # An improvement might be to compare if the flashes have changed, but we modify the flashes in place, so we can't easily compare them.
+  def updated? : Bool
+    @received_from_session || flashes.reject(discard).present?
   end
 end
