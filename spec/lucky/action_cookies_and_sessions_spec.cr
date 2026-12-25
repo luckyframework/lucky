@@ -41,6 +41,14 @@ class CookiesNotTouched::Index < TestAction
   end
 end
 
+class SessionTouchedNotModified::Index < TestAction
+  get "/session_touched_not_modified" do
+    session.get?(:my_session)
+
+    plain_text ""
+  end
+end
+
 describe Lucky::Action do
   context "with cookies enabled" do
     describe "reading set cookies and sessions" do
@@ -75,20 +83,31 @@ describe Lucky::Action do
         response.context.response.headers.has_key?("Set-Cookie").should be_true
       end
     end
+
+    describe "reading but not modifying the cookies" do
+      it "will initialize the cookies object and not crash without responding with any cookies" do
+        response = CookiesNotTouched::Index.new(build_context, params).call
+        response.print
+
+        response.body.should eq ""
+        response.context.response.headers.has_key?("Set-Cookie").should be_false
+      end
+    end
+
+    describe "reading but not modifying the session" do
+      it "will initialize the session object and not crash without responding with any cookies" do
+        response = SessionTouchedNotModified::Index.new(build_context, params).call
+        response.print
+
+        response.body.should eq ""
+        response.context.response.headers.has_key?("Set-Cookie").should be_false
+      end
+    end
   end
 
   context "with cookies disabled" do
     it "does not set a cookies header" do
       response = CookiesDisabled::Index.new(build_context, params).call
-      response.print
-
-      response.context.response.headers.has_key?("Set-Cookie").should be_false
-    end
-  end
-
-  context "with cookies enabled but not touched" do
-    it "does not set a cookies header" do
-      response = CookiesNotTouched::Index.new(build_context, params).call
       response.print
 
       response.context.response.headers.has_key?("Set-Cookie").should be_false

@@ -27,7 +27,7 @@ class Lucky::TextResponse < Lucky::Response
     # this is useful for performance
     if enable_cookies
       write_flash if context.flash?
-      write_session if context.session?
+      write_session if context.session? && context.session.updated?
       write_cookies if context.cookies? && context.cookies.updated?
     end
     context.response.content_type = content_type
