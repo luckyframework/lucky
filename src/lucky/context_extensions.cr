@@ -28,16 +28,28 @@ class HTTP::Server::Context
     @_cookies ||= Lucky::CookieJar.from_request_cookies(request.cookies)
   end
 
+  def cookies? : Lucky::CookieJar?
+    @_cookies
+  end
+
   @_session : Lucky::Session?
 
   def session : Lucky::Session
     @_session ||= Lucky::Session.from_cookie_jar(cookies)
   end
 
+  def session? : Lucky::Session?
+    @_session
+  end
+
   @_flash : Lucky::FlashStore?
 
   def flash : Lucky::FlashStore
     @_flash ||= Lucky::FlashStore.from_session(session)
+  end
+
+  def flash? : Lucky::FlashStore?
+    @_flash
   end
 
   @_params : Lucky::Params?
