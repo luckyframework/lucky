@@ -23,12 +23,12 @@ class Lucky::TextResponse < Lucky::Response
 
   def print : Nil
     # `enable_cookies` is a global flag that does not allow cookies to be written if set to false
-    # but if flash, session, or cookies are never accessed in the action, we can skip writing them to the response
+    # but if flash, session, or cookies are never changed in the action, we can skip writing them to the response
     # this is useful for performance
     if enable_cookies
       write_flash if context.flash?
       write_session if context.session?
-      write_cookies if context.cookies?
+      write_cookies if context.cookies? && context.cookies.updated?
     end
     context.response.content_type = content_type
     context.response.status_code = status

@@ -3,7 +3,7 @@ class Lucky::CookieJar
   LUCKY_ENCRYPTION_PREFIX = Base64.strict_encode("lucky") + "--"
   alias Key = String | Symbol
   private property cookies : HTTP::Cookies
-  private property set_cookies : HTTP::Cookies
+  private property set_cookies : HTTP::Cookies { HTTP::Cookies.new }
 
   Habitat.create do
     setting on_set : (HTTP::Cookie -> HTTP::Cookie)?
@@ -19,11 +19,9 @@ class Lucky::CookieJar
 
   private def initialize
     @cookies = HTTP::Cookies.new
-    @set_cookies = HTTP::Cookies.new
   end
 
   private def initialize(@cookies : HTTP::Cookies)
-    @set_cookies = HTTP::Cookies.new
   end
 
   def raw : HTTP::Cookies
@@ -32,6 +30,10 @@ class Lucky::CookieJar
 
   def updated : HTTP::Cookies
     set_cookies
+  end
+
+  def updated? : Bool
+    !@set_cookies.nil?
   end
 
   # Delete all cookies.
