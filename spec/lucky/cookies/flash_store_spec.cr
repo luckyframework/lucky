@@ -195,6 +195,35 @@ describe Lucky::FlashStore do
       next_flash(flash_store).should be_empty
     end
   end
+
+  describe "#updated?" do
+    it "returns true if there are flashes that were received from the session" do
+      flash_store = build_flash_store({"name" => "Paul"})
+
+      flash_store.updated?.should be_true
+    end
+
+    it "returns true if there are flashes that were set during the current request that will be kept" do
+      flash_store = build_flash_store
+      flash_store.set(:name, "Paul")
+      flash_store.keep
+
+      flash_store.updated?.should be_true
+    end
+
+    it "returns false if there are flashes that were set during the current request that will be discarded" do
+      flash_store = build_flash_store
+      flash_store.set(:name, "Paul")
+
+      flash_store.updated?.should be_false
+    end
+
+    it "returns false if there are no flashes that were received from the session or set during the current request" do
+      flash_store = build_flash_store
+
+      flash_store.updated?.should be_false
+    end
+  end
 end
 
 private def build_flash_store(session_values = {} of String => String)

@@ -26,7 +26,7 @@ class Lucky::TextResponse < Lucky::Response
     # but if flash, session, or cookies are never changed in the action, we can skip writing them to the response
     # this is useful for performance
     if enable_cookies
-      write_flash if context.flash?
+      write_flash if context.flash? && context.flash.updated?
       write_session if context.session? && context.session.updated?
       write_cookies if context.cookies? && context.cookies.updated?
     end

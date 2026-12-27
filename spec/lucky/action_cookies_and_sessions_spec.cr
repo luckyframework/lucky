@@ -49,6 +49,14 @@ class SessionTouchedNotModified::Index < TestAction
   end
 end
 
+class FlashTouchedNotModified::Index < TestAction
+  get "/flash_touched_not_modified" do
+    flash.get?(:my_flash)
+
+    plain_text ""
+  end
+end
+
 describe Lucky::Action do
   context "with cookies enabled" do
     describe "reading set cookies and sessions" do
@@ -75,12 +83,12 @@ describe Lucky::Action do
     end
 
     describe "setting and reading the flash" do
-      it "will initialize the cookies object and not crash" do
+      it "will initialize the cookies object and not crash without responding with any cookies" do
         response = FlashCookies::Index.new(build_context, params).call
         response.print
 
         response.body.should eq "You did it!"
-        response.context.response.headers.has_key?("Set-Cookie").should be_true
+        response.context.response.headers.has_key?("Set-Cookie").should be_false
       end
     end
 
@@ -97,6 +105,16 @@ describe Lucky::Action do
     describe "reading but not modifying the session" do
       it "will initialize the session object and not crash without responding with any cookies" do
         response = SessionTouchedNotModified::Index.new(build_context, params).call
+        response.print
+
+        response.body.should eq ""
+        response.context.response.headers.has_key?("Set-Cookie").should be_false
+      end
+    end
+
+    describe "reading but not modifying the flash" do
+      it "will initialize the flash object and not crash without responding with any cookies" do
+        response = FlashTouchedNotModified::Index.new(build_context, params).call
         response.print
 
         response.body.should eq ""
