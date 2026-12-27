@@ -9,3 +9,6 @@ Lint/Typos:
 Lint/AssignmentInCallArgument:
   Excluded:
     - spec/lucky/memoize_spec.cr
+
+Style/PercentLiteralDelimiters:
+  Enabled: false
