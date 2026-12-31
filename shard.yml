@@ -29,7 +29,7 @@ dependencies:
     version: ~> 0.5.0
   lucky_router:
     github: luckyframework/lucky_router
-    version: ~> 0.6.3
+    version: ~> 1.0.0
   shell-table:
     github: luckyframework/shell-table.cr
     version: ~> 0.9.3
@@ -44,7 +44,7 @@ dependencies:
     version: ~> 0.3.4
   pulsar:
     github: luckyframework/pulsar
-    version: ~> 0.3.0
+    version: ~> 0.3.1
   lucky_template:
     github: luckyframework/lucky_template
     version: ~> 0.2.0
