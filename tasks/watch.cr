@@ -328,7 +328,7 @@ class Watch < LuckyTask::Task
     format: /(sse|browsersync)/
 
   def call
-    build_commands = %w(crystal build ./src/start_server.cr -o bin/start_server)
+    build_commands = %w[crystal build ./src/start_server.cr -o bin/start_server]
     files = ["./src/**/*.cr", "./src/**/*.ecr", "./config/**/*.cr", "./shard.lock"]
     watcher_class = nil
 
@@ -349,7 +349,7 @@ class Watch < LuckyTask::Task
 
     build_commands << "--error-trace" if error_trace?
     build_commands = [build_commands.join(" ")]
-    run_commands = %w(./bin/start_server)
+    run_commands = %w[./bin/start_server]
 
     process_runner = LuckySentry::ProcessRunner.new(
       files: files,

@@ -22,6 +22,8 @@ jobs:
         run: crystal tool format --check
       - name: Run Ameba Linter
         uses: crystal-ameba/github-action@v1
+        with:
+          version: 1.7.1
   specs:
     strategy:
       fail-fast: false
