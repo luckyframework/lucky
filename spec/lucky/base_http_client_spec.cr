@@ -53,7 +53,7 @@ describe Lucky::BaseHTTPClient do
       end
 
       it "allows passing params" do
-        response = MyClient.new.exec(HelloWorldAction, foo: "bar")
+        MyClient.new.exec(HelloWorldAction, foo: "bar")
 
         request = TestServer.last_request
         request.body.to_s.should eq({foo: "bar"}.to_json)
@@ -61,7 +61,7 @@ describe Lucky::BaseHTTPClient do
 
       it "allows passing a NamedTuple" do
         params = {foo: "bar"}
-        response = MyClient.new.exec(HelloWorldAction, params)
+        MyClient.new.exec(HelloWorldAction, params)
 
         request = TestServer.last_request
         request.body.to_s.should eq({foo: "bar"}.to_json)
@@ -88,7 +88,7 @@ describe Lucky::BaseHTTPClient do
       end
 
       it "allows passing params" do
-        response = MyClient.new.exec(HelloWorldAction.route, foo: "bar")
+        MyClient.new.exec(HelloWorldAction.route, foo: "bar")
 
         request = TestServer.last_request
         request.body.to_s.should eq({foo: "bar"}.to_json)
@@ -104,7 +104,7 @@ describe Lucky::BaseHTTPClient do
           { "type": "event"}
           { "event_id": "2", "type": "event", "platform": ""}
           JSON
-        response = MyClient.new.exec_raw(HelloWorldAction, test_data)
+        MyClient.new.exec_raw(HelloWorldAction, test_data)
 
         request = TestServer.last_request
         request.body.to_s.should eq(test_data)
@@ -118,7 +118,7 @@ describe Lucky::BaseHTTPClient do
           { "type": "event"}
           { "event_id": "2", "type": "event", "platform": ""}
           JSON
-        response = MyClient.new.exec_raw(HelloWorldAction.route, test_data)
+        MyClient.new.exec_raw(HelloWorldAction.route, test_data)
 
         request = TestServer.last_request
         request.body.to_s.should eq(test_data)
@@ -129,7 +129,7 @@ describe Lucky::BaseHTTPClient do
   {% for method in [:put, :patch, :post, :delete, :get, :options] %}
     describe "\#{{method.id}}" do
       it "sends correct request to correct uri and gives the correct response" do
-        response = MyClient.new.{{ method.id }}(
+        MyClient.new.{{ method.id }}(
           path: "hello",
           foo: "bar"
         )
@@ -141,7 +141,7 @@ describe Lucky::BaseHTTPClient do
       end
 
       it "works without params" do
-        response = MyClient.new.{{ method.id }}(path: "hello")
+        MyClient.new.{{ method.id }}(path: "hello")
 
         request = TestServer.last_request
         request.method.should eq({{ method.id.stringify }}.upcase)
@@ -153,7 +153,7 @@ describe Lucky::BaseHTTPClient do
 
   describe "head" do
     it "sends the correct request to the correct uri and gets an empty response body" do
-      response = MyClient.new.head(
+      MyClient.new.head(
         path: "hello",
         foo: "bar"
       )
@@ -163,7 +163,7 @@ describe Lucky::BaseHTTPClient do
       request.path.should eq "hello"
     end
     it "works without params" do
-      response = MyClient.new.head(path: "hello")
+      MyClient.new.head(path: "hello")
 
       request = TestServer.last_request
       request.method.should eq("HEAD")

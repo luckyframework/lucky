@@ -473,7 +473,7 @@ class Lucky::Params
     nested_key = "#{nested_key}:"
 
     nested_params = empty_params.tap do |params|
-      params = query_params.each do |key, value|
+      query_params.each do |key, value|
         if key.starts_with? nested_key
           params[key.lchop(nested_key)] = value
         end
