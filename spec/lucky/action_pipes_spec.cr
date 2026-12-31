@@ -215,6 +215,10 @@ describe Lucky::Action do
   end
 
   describe "events" do
+    after_each do
+      Lucky::Events::PipeEvent.clear_subscribers
+    end
+
     it "publishes an event when continued" do
       events = [] of Lucky::Events::PipeEvent
       Lucky::Events::PipeEvent.subscribe do |event|

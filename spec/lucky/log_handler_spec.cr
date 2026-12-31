@@ -4,6 +4,10 @@ require "http/server"
 include ContextHelper
 
 describe Lucky::LogHandler do
+  after_each do
+    Lucky::Events::RequestCompleteEvent.clear_subscribers
+  end
+
   it "logs the start and end of the request" do
     called = false
     log_io = IO::Memory.new
