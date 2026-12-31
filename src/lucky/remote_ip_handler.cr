@@ -29,7 +29,7 @@ class Lucky::RemoteIpHandler
   private def fetch_remote_ip(context : HTTP::Server::Context) : Socket::Address?
     request = context.request
     header = settings.ip_header_name
-    remote_ip = request.headers[header]?.try(&.split(',').last?).presence
+    remote_ip = request.headers[header]?.try(&.split(',').last?).try(&.strip).presence
 
     if remote_ip
       begin
